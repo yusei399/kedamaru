@@ -2,13 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { backgrounds, levels, shortPhoto, yen, type Product } from "@/lib/model";
 
+export function isGeneratedPreview(src?: string) {
+  return src?.startsWith("/art/generated-kits/") ?? false;
+}
+
 export function Art({ src, alt = "", className = "", priority = false }: {
   src?: string | null; alt?: string; className?: string; priority?: boolean;
 }) {
   if (!src) return <span className={`art-placeholder ${className}`}>
     {alt && <span>写真準備中</span>}
   </span>;
-  return <Image className={className} src={src} alt={alt} width={600} height={600} preload={priority} unoptimized />;
+  const imageClass = isGeneratedPreview(src) ? `generated-kit-preview ${className}` : className;
+  return <Image className={imageClass} src={src} alt={alt} width={600} height={600} preload={priority} unoptimized />;
 }
 
 export function Logo() {

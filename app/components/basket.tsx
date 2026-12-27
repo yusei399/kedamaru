@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
-import { Art, Difficulty, YarnBall } from "./art";
+import { Art, Difficulty, isGeneratedPreview, YarnBall } from "./art";
 import { useCart } from "./cart-state";
 import { CheckoutForm, CostSummary } from "./checkout-form";
 import { backgrounds, colorSwatches, freeShipping, giftPrice, shortPhoto, totals, yen, type Product } from "@/lib/model";
@@ -17,6 +17,7 @@ export function Quantity({ value, max, onChange }: { value: number; max: number;
 
 export function ProductPurchase({ product }: { product: Product }) {
   const [photo, setPhoto] = useState(0);
+  const currentPhoto = product.photos[photo];
   const [color, setColor] = useState(product.colors[0]);
   const [quantity, setQuantity] = useState(1);
   const [notice, setNotice] = useState("");
@@ -26,8 +27,9 @@ export function ProductPurchase({ product }: { product: Product }) {
   return <div className="product-detail">
     <div className="product-gallery">
       <div className="main-picture" style={{ background: backgrounds[product.background as keyof typeof backgrounds] }}>
-        <Art src={product.photos[photo]} alt={photo === 0 ? product.name : `${product.name}のキット写真 ${photo + 1}`} priority />
+        <Art src={currentPhoto} alt={photo === 0 ? product.name : `${product.name}のキット写真 ${photo + 1}`} priority />
       </div>
+      {isGeneratedPreview(currentPhoto) && <p className="photo-caption">AIで生成した完成イメージ</p>}
       {product.photos.length > 1 && <div className="thumbnails">{product.photos.map((src, index) =>
         <button key={src} type="button" aria-pressed={photo === index} onClick={() => setPhoto(index)} aria-label={`写真 ${index + 1}`}>
           <Art src={index === 0 ? shortPhoto(product) : src} />
