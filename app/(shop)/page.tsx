@@ -46,11 +46,11 @@ export default async function Home() {
           </Link>)}</div>
       </section>
       <section>
-        <div className="section-heading"><h2>好きなキャラクターを編もう</h2><Link className="text-link" href="/kits">キットをすべて見る</Link></div>
+        <div className="section-heading"><h2>好きなキャラクターを編もう</h2><Link className="text-link" href="/kits">キットを絞り込む</Link></div>
         <nav className="collection-links" aria-label="シリーズで探す">
           {categories.map(category => <Link key={category} className="pill outline" href={`/kits?${new URLSearchParams({ category })}`}>{category}</Link>)}
         </nav>
-        <ProductGrid products={kits.slice(0, 6)} />
+        <ProductGrid products={kits} />
       </section>
       <section className="kit-promo tone-lavender">
         <div><h2>自分の手で編む</h2><p>毛糸とかぎ針、編み図をひと箱に。ちょっといびつなところまで、いとしくなります。</p>
