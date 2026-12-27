@@ -1,10 +1,11 @@
 export const levels = ["はじめて", "すこしだけ", "だいすき"];
-export const categories = ["サンリオ", "ディズニー", "ONE PIECE"];
+export const categories = ["サンリオ", "ドラゴンボール", "ONE PIECE"];
 export const backgrounds = { blue: "#d5e8f3", mint: "#d3ebdd", yellow: "#ffe9a8", pink: "#fbdde2", lavender: "#e6ddf3" };
 export const colorSwatches: Record<string, string> = {
   マロン: "#ca955b", ミルク: "#efe9df", そらいろ: "#81aecb", たんぽぽ: "#e3bf55",
   すみれ: "#a28bd0", べに: "#bb405a", グレー: "#8795a9", あいいろ: "#465b7b",
   くろ: "#383543", はだいろ: "#e8b989", ももいろ: "#e99abc",
+  だいだい: "#e78c4b", わかば: "#8db96c",
 };
 
 export type Product = {

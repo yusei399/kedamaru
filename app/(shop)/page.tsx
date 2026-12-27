@@ -23,13 +23,14 @@ const faq = [
 
 export default async function Home() {
   const kits = await products();
+  const series = categories.join("、");
   return <>
     <section className="hero scallop">
       <div className="frame hero-inner">
         <div className="hero-copy">
           <h1>まあるい時間を、<br />編みはじめよう。</h1>
-          <p className="hero-copy-desktop">好きなキャラクターを、自分の手で。サンリオ、ディズニー、ONE PIECEの編みぐるみキットがそろいました。毛糸もかぎ針も、ひと箱でそろいます。</p>
-          <p className="hero-copy-mobile">サンリオ、ディズニー、ONE PIECE。好きなキャラクターを、自分の手で編んでみよう。</p>
+          <p className="hero-copy-desktop">好きなキャラクターを、自分の手で。{series}の編みぐるみキットを選べます。毛糸もかぎ針も、ひと箱でそろいます。</p>
+          <p className="hero-copy-mobile">{series}。好きなキャラクターを、自分の手で編んでみよう。</p>
         </div>
         <div className="hero-art"><Art src="/art/kit.webp" alt="編みぐるみキットの毛糸とかぎ針" priority /></div>
         <div className="hero-cta"><Link className="button primary" href="/kits?level=1">はじめてのキットを選ぶ</Link></div>
