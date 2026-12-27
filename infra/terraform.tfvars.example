@@ -1,0 +1,10 @@
+account_id  = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+worker_name = "kedamaru"
+site_origin = "https://kedamaru.YOUR_SUBDOMAIN.workers.dev"
+
+# video_base_url = "https://media.example.com/kedamaru/lessons"
+# support_email = "shop@example.com"
+#
+# 独自ドメインを利用する場合は、初回のWorkerデプロイ後に設定して再度applyします。
+# site_origin = "https://shop.example.com"
+# custom_domain = { hostname = "shop.example.com", zone_id = "YOUR_ZONE_ID" }

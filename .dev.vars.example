@@ -1,0 +1,5 @@
+ADMIN_PASSWORD=change-this-local-password
+# STRIPE_SECRET_KEY=
+# STRIPE_WEBHOOK_SECRET=
+# VIDEO_BASE_URL=https://media.example.com/kedamaru/lessons
+# SUPPORT_EMAIL=shop@example.com
